@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: tn.projet.livrable.LivrableIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.00 s -- in tn.projet.livrable.LivrableIntegrationTest

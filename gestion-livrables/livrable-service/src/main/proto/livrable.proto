@@ -1,0 +1,50 @@
+syntax = "proto3";
+option java_multiple_files = true;
+option java_package = "tn.projet.livrable.proto";
+
+service LivrableRpc {
+  rpc Creer (CreerRequest) returns (LivrableReply);
+  rpc Trouver (IdRequest) returns (LivrableReply);
+  rpc TrouverParTache (TacheRequest) returns (LivrableReply);
+  rpc Lister (Vide) returns (ListeReply);
+  rpc Completer (CompleterRequest) returns (LivrableReply);
+  rpc AjouterVersion (VersionRequest) returns (LivrableReply);
+  rpc Terminer (IdRequest) returns (LivrableReply);
+}
+message Vide {}
+message IdRequest { int64 id = 1; }
+message TacheRequest { int64 tache_id = 1; }
+message CreerRequest {
+  string nom = 1;
+  int64 projet_id = 2;
+  int64 tache_id = 3;
+  string nature = 4;
+  bool versionnable = 5;
+}
+// Un champ vide signifie "ne pas modifier"
+message CompleterRequest {
+  int64 id = 1;
+  string technologie = 2;
+  string url_depot = 3;
+  string montant = 4;
+  string devise = 5;
+  string format = 6;
+  string url_fichier = 7;
+}
+message VersionRequest {
+  int64 id = 1;
+  string numero = 2;
+  string description = 3;
+}
+message LivrableReply {
+  int64 id = 1;
+  string nom = 2;
+  int64 projet_id = 3;
+  int64 tache_id = 4;
+  string type = 5;
+  string etat = 6;
+  bool versionnable = 7;
+  map<string, string> details = 8;
+  repeated string versions = 9;
+}
+message ListeReply { repeated LivrableReply livrables = 1; }
